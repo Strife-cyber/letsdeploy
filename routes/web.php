@@ -6,7 +6,9 @@ use Laravel\Fortify\Features;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
-        'canRegister' => Features::enabled(Features::registration()),
+        'plans' => \App\Models\Plan::all(),
+        'canLogin' => Route::has('login'),
+        'canRegister' => Route::has('register'),
     ]);
 })->name('home');
 

@@ -1,0 +1,12 @@
+{
+    "welcome_greeting": "Hello! What would you like to do today?",
+    "i_want_to": "I want to...",
+    "deploy_project": "Deploy a new project",
+    "manage_projects": "Manage existing projects",
+    "view_docs": "View documentation",
+    "owl_intro": "I'm Owl, your deployment assistant.",
+    "owl_help": "Need help? Click on me!",
+    "setup_database": "Hey, how about setting up a database?",
+    "switch_language": "Switch Language",
+    "footer_rights": "All rights reserved."
+}

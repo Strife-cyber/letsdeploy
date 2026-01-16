@@ -38,3 +38,18 @@ export interface User {
 }
 
 export type BreadcrumbItemType = BreadcrumbItem;
+
+export type ResolvedAppearance = 'light' | 'dark';
+export type Appearance = ResolvedAppearance | 'system';
+
+export interface Plan {
+    id: number;
+    name: string;
+    description?: string; // Optional since it was missing in Model inspection but used in template
+    price: number;
+    ram: number;
+    projects_allowed?: number;
+    storage?: number;
+    features?: string[];
+    [key: string]: unknown;
+}

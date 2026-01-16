@@ -1,7 +1,6 @@
 import { computed, onMounted, ref } from 'vue';
 
-export type ResolvedAppearance = 'light' | 'dark';
-type Appearance = ResolvedAppearance | 'system';
+import type { Appearance, ResolvedAppearance } from '@/types';
 
 export function updateTheme(value: Appearance) {
     if (typeof window === 'undefined') {

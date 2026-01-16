@@ -1,0 +1,12 @@
+{
+    "welcome_greeting": "Bonjour! Que souhaitez-vous faire aujourd'hui?",
+    "i_want_to": "Je veux...",
+    "deploy_project": "Déployer un nouveau projet",
+    "manage_projects": "Gérer mes projets existants",
+    "view_docs": "Consulter la documentation",
+    "owl_intro": "Je suis Hibou, votre assistant de déploiement.",
+    "owl_help": "Besoin d'aide ? Cliquez sur moi !",
+    "setup_database": "Hey, pourquoi ne pas configurer une base de données ?",
+    "switch_language": "Changer de langue",
+    "footer_rights": "Tous droits réservés."
+}
