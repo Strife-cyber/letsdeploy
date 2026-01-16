@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Enums\PaymentStatus;
 use App\Models\Payment;
 use Illuminate\Http\Request;
