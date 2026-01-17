@@ -34,6 +34,10 @@ export interface User {
     email_verified_at: string | null;
     created_at: string;
     updated_at: string;
+    role?: string; // If flattened from pivot
+    pivot?: {
+        role: string;
+    };
     [key: string]: unknown; // This allows for additional properties...
 }
 
@@ -45,11 +49,48 @@ export type Appearance = ResolvedAppearance | 'system';
 export interface Plan {
     id: number;
     name: string;
-    description?: string; // Optional since it was missing in Model inspection but used in template
+    description?: string;
     price: number;
     ram: number;
     projects_allowed?: number;
     storage?: number;
     features?: string[];
+    [key: string]: unknown;
+}
+
+export interface Repository {
+    id: number;
+    project_id: number;
+    provider: string; // 'github' | 'gitlab' etc
+    url: string;
+    branch: string;
+    token?: string;
+    last_commit?: string;
+    created_at?: string;
+    updated_at?: string;
+}
+
+export interface Project {
+    id: number;
+    user_id: number;
+    plan_id: number;
+    name: string;
+    type: string; // ProjectType enum value
+    stack: string; // ProjectStack enum value
+    subdomain: string;
+    ram_allocated?: number;
+    storage_allocated?: number;
+    status: string; // ProjectStatus enum value
+    database_type?: string;
+    repository?: Repository;
+    // Pivot data when fetching via relation
+    pivot?: {
+        role: string;
+        user_id: number;
+        project_id: number;
+    };
+    members?: User[];
+    created_at: string;
+    updated_at: string;
     [key: string]: unknown;
 }

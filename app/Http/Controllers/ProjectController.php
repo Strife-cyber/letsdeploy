@@ -61,7 +61,7 @@ class ProjectController extends Controller
         $project->repository()->create([
             'url' => $validated['repository_url'],
             'branch' => $validated['branch'] ?? 'main',
-            'provider' => \App\Enums\RepositoryProvider::Github, // Defaulting for now
+            'provider' => \App\Enums\RepositoryProvider::GitHub, // Defaulting for now
         ]);
 
         // Dispatch Deployment Job
@@ -75,8 +75,11 @@ class ProjectController extends Controller
      */
     public function show(Project $project)
     {
-        // Ensure user owns the project
-        if ($project->user_id !== request()->user()->id) {
+        // Allow Owner OR Members
+        $hasAccess = $project->user_id === request()->user()->id || 
+                     $project->members()->where('user_id', request()->user()->id)->exists();
+
+        if (! $hasAccess) {
             abort(403);
         }
         
@@ -106,9 +109,24 @@ class ProjectController extends Controller
     /**
      * Remove the specified resource from storage.
      */
+    public function destroy(Project $project)
+    {
+        // Only Owner can delete
+        if ($project->user_id !== request()->user()->id) {
+            abort(403, 'Only the project owner can delete this project.');
+        }
+
+        $project->delete();
+
+        return redirect()->route('dashboard')->with('success', 'Project deleted successfully.');
+    }
+
     public function logs(Project $project)
     {
-        if ($project->user_id !== request()->user()->id) {
+        $hasAccess = $project->user_id === request()->user()->id || 
+                     $project->members()->where('user_id', request()->user()->id)->exists();
+
+        if (! $hasAccess) {
             abort(403);
         }
 
@@ -121,6 +139,9 @@ class ProjectController extends Controller
             ['timestamp' => now()->toIso8601String(), 'level' => 'INFO', 'message' => 'Application running on port 80'],
         ];
 
-        return response()->json($logs);
+        return \Inertia\Inertia::render('Projects/Logs', [
+            'project' => new \App\Http\Resources\ProjectResource($project),
+            'logs' => $logs,
+        ]);
     }
 }

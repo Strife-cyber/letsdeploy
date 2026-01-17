@@ -15,5 +15,12 @@ class DatabaseSeeder extends Seeder
         $this->call([
             PlanSeeder::class,
         ]);
+
+        \App\Models\User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'password' => bcrypt('password'),
+            'plan_id' => \App\Models\Plan::where('name', \App\Enums\PlanType::Advanced->value)->first()->id,
+        ]);
     }
 }

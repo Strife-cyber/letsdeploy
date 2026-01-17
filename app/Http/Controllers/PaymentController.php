@@ -28,11 +28,13 @@ class PaymentController extends Controller
      */
     public function create()
     {
-        // Projects needed for the dropdown
-        $projects = request()->user()->projects()->select('id', 'name')->get();
+        // Projects no longer needed as we pay for the user plan
+        // $projects = request()->user()->projects()->select('projects.id', 'projects.name')->get();
+        // Passing user plan details for context
+        $plan = request()->user()->plan;
 
         return \Inertia\Inertia::render('Payments/Create', [
-            'projects' => $projects,
+            'plan' => $plan,
         ]);
     }
 
@@ -50,7 +52,7 @@ class PaymentController extends Controller
         // Create Payment
         \App\Models\Payment::create([
             'user_id' => $user->id,
-            'project_id' => $validated['project_id'],
+            'project_id' => null, // Payment is for the Account/Plan now
             'amount' => $validated['amount'],
             'payment_method' => $validated['payment_method'],
             'transaction_id' => $validated['transaction_id'],

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->id();
 
             $table->foreignIdFor(Project::class)
+                ->nullable()
                 ->constrained()
                 ->cascadeOnDelete();
 

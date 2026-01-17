@@ -24,12 +24,12 @@ class DeployProject implements ShouldQueue
      */
     public function handle(): void
     {
-        // Placeholder for deployment logic
-        // 1. Clone repository
-        // 2. Build Docker image
-        // 3. Deploy container
-        // 4. Update project status
-
+        // Placeholder for deployment logic - Simply mark as Active for now
         Log::info("Deploying project: {$this->project->name} (ID: {$this->project->id})");
+        
+        // Simulate delay if needed, or just update immediately
+        $this->project->update([
+            'status' => \App\Enums\ProjectStatus::Active,
+        ]);
     }
 }
