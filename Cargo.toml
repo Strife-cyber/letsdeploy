@@ -1,0 +1,11 @@
+[package]
+name = "letsdeploy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+git2 = "0.20.3"         # For Git operations
+reqwest = { version = "0.13.1", features = ["blocking"] }  # For downloading files
+zip = "7.0.0"           # For extracting zip files
+serde_json = "1.0"        # For JSON parsing (package.json, composer.json)
+toml = "0.8"             # For TOML parsing (Cargo.toml, pyproject.toml)
